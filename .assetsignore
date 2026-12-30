@@ -1,0 +1,24 @@
+# Only deploy generated pages, styles, scripts and public images.
+# Keep CMS source, build scripts, repository metadata and configuration out.
+/*
+!/*.html
+!/*.css
+!/*.js
+!/*.webp
+!/*.jpg
+!/*.jpeg
+!/*.png
+!/*.svg
+!/articles/
+/articles/*
+!/articles/*.html
+!/media/
+/media/**
+!/media/**/
+!/media/**/*.webp
+!/media/**/*.jpg
+!/media/**/*.jpeg
+!/media/**/*.png
+!/media/**/*.gif
+!/media/**/*.svg
+!/media/**/*.avif
