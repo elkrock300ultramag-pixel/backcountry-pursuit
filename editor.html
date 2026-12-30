@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Backcountry Pursuit — Visual Editor</title>
+<link rel="icon" href="/media/backcountry-logo.webp" type="image/webp">
+<link rel="stylesheet" href="/editor.css">
+<script src="/editor.js" defer></script>
+</head>
+<body>
+<header class="toolbar">
+  <a class="identity" href="/editor.html"><img src="/media/backcountry-logo.webp" alt="" width="46" height="46"><span><strong>BACKCOUNTRY PURSUIT</strong><small>Visual editor</small></span></a>
+  <div class="toolbar-actions">
+    <span class="status" id="status" role="status">Draft only</span>
+    <button id="saveDraft" class="primary">Save draft</button>
+    <button id="exportDraft" class="outline">Export draft</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <label for="pageSelect">Page</label>
+      <select id="pageSelect"></select>
+      <div class="mode-row">
+        <button id="editMode" class="mode active" aria-pressed="true">Edit page</button>
+        <button id="browseMode" class="mode" aria-pressed="false">Browse</button>
+      </div>
+      <div class="viewport-row"><button id="desktopMode" class="active" aria-pressed="true">Desktop</button><button id="mobileMode" aria-pressed="false">Phone</button></div>
+      <button id="addStory" class="outline full">+ Add a story</button>
+    </div>
+    <div class="sidebar-scroll">
+      <section id="inspector" aria-live="polite">
+        <h2>Click something on your page</h2>
+        <p class="hint">Select a heading, photo, card or link in the preview to edit it here.</p>
+        <div id="fields" hidden>
+          <div id="textGroup" class="field" hidden><label for="textValue">Text</label><textarea id="textValue" rows="4"></textarea></div>
+          <div id="photoGroup" class="field" hidden>
+            <label for="imageValue">Photo</label><img id="imagePreview" class="image-preview" alt="Selected photo">
+            <select id="imageValue"><option value="">Choose an existing photo</option></select>
+            <label class="upload-label" for="uploadImage">Choose photo from device</label><input type="file" id="uploadImage" accept="image/jpeg,image/png,image/webp,image/gif">
+            <label for="photoPosition">Photo position</label><select id="photoPosition"><option value="center">Center</option><option value="center top">Top</option><option value="center bottom">Bottom</option><option value="left center">Left</option><option value="right center">Right</option></select>
+            <div id="photoMove" class="mode-row" hidden><button id="photoLeft">Move left</button><button id="photoRight">Move right</button></div>
+          </div>
+          <div id="linkGroup" class="field" hidden><label for="linkValue">Link destination</label><input type="url" id="linkValue" placeholder="https://example.com or gear.html"><p class="hint">Use a website, product, affiliate or internal page link.</p></div>
+          <button id="applyEdit" class="primary full">Apply changes</button>
+          <button id="resetSelection" class="text-button full">Reset this selection</button>
+        </div>
+      </section>
+      <section id="layoutPanel">
+        <h2>Page sections</h2>
+        <p class="hint">Drag to reorder, or use the arrows.</p>
+        <ol id="sectionList" class="section-list"></ol>
+      </section>
+      <section id="storyPanel"><h2>Draft stories</h2><div id="storyList" class="story-list"></div></section>
+      <div class="draft-notice"><strong>Test editor • local drafts</strong><p>Changes are saved in this browser only. Secure repository saving and live publishing are not connected yet. Export a backup before switching devices.</p></div>
+      <button id="resetDraft" class="text-button full">Reset current page draft</button>
+    </div>
+  </aside>
+  <main class="canvas-shell">
+    <div class="canvas-toolbar"><span id="pageLabel">Home</span><a id="viewOriginal" href="/" target="_blank" rel="noopener">View original preview ↗</a></div>
+    <div class="canvas-stage"><iframe title="Actual Backcountry Pursuit page" id="canvas" sandbox="allow-same-origin" src="/index.html"></iframe></div>
+  </main>
+</div>
+<dialog id="storyDialog">
+<form id="storyForm">
+  <div class="dialog-heading"><h2 id="storyFormHeading">New story</h2><button type="button" id="closeStory" aria-label="Close">×</button></div>
+  <label for="storyTitle">Title</label><input id="storyTitle" required maxlength="160">
+  <label for="storyCategory">Category</label><select id="storyCategory"><option>Hunting</option><option>Fishing</option><option>Camping</option><option>Survival</option><option>Gear</option><option>Family Outdoors</option></select>
+  <label for="storyPhoto">Main photo</label><select id="storyPhoto"><option value="">No photo</option></select>
+  <label for="storyUpload" class="upload-label">Choose photo from device</label><input type="file" id="storyUpload" accept="image/jpeg,image/png,image/webp,image/gif">
+  <img id="storyImagePreview" class="image-preview" alt="Story cover" hidden>
+  <label for="storyDescription">Short description</label><textarea id="storyDescription" required rows="2"></textarea>
+  <label for="storyBody">Story</label><textarea id="storyBody" required rows="9" placeholder="Write or paste your story here."></textarea>
+  <div class="dialog-actions"><button type="button" id="cancelStory" class="outline">Cancel</button><button type="submit" class="primary">Save story draft</button></div>
+</form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
