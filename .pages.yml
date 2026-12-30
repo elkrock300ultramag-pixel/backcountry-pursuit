@@ -37,6 +37,8 @@ content:
           - { name: fieldcraft_url, label: Fieldcraft Link, type: string }
           - { name: guides_eyebrow, label: Featured Guides Small Heading, type: string }
           - { name: guides_title, label: Featured Guides Heading, type: string }
+          - { name: guides_link_label, label: Guides Link Label, type: string }
+          - { name: guides_link_url, label: Guides Link Link Address, type: string }
           - { name: guide1_image, label: Featured Guide 1 Photo, type: image }
           - { name: guide1_tag, label: Featured Guide 1 Tag, type: string }
           - { name: guide1_title, label: Featured Guide 1 Title, type: string }
@@ -49,6 +51,92 @@ content:
           - { name: guide3_tag, label: Featured Guide 3 Tag, type: string }
           - { name: guide3_title, label: Featured Guide 3 Title, type: string }
           - { name: guide3_url, label: Featured Guide 3 Link, type: string }
+          - { name: gear_eyebrow, label: Gear Small Heading, type: string }
+          - { name: gear_title, label: Gear Title, type: string }
+          - { name: gear_link_label, label: Gear Link Label, type: string }
+          - { name: gear_link_url, label: Gear Link Link Address, type: string }
+          - { name: gear1_icon, label: Gear 1 Icon, type: string }
+          - { name: gear1_tag, label: Gear 1 Tag, type: string }
+          - { name: gear1_title, label: Gear 1 Title, type: string }
+          - { name: gear1_text, label: Gear 1 Text, type: text }
+          - { name: gear1_rating, label: Gear 1 Rating, type: string }
+          - { name: gear1_rating_text, label: Gear 1 Rating Text, type: text }
+          - { name: gear1_button, label: Gear 1 Button, type: string }
+          - { name: gear1_url, label: Gear 1 Link Address, type: string }
+          - { name: gear2_icon, label: Gear 2 Icon, type: string }
+          - { name: gear2_tag, label: Gear 2 Tag, type: string }
+          - { name: gear2_title, label: Gear 2 Title, type: string }
+          - { name: gear2_text, label: Gear 2 Text, type: text }
+          - { name: gear2_rating, label: Gear 2 Rating, type: string }
+          - { name: gear2_rating_text, label: Gear 2 Rating Text, type: text }
+          - { name: gear2_button, label: Gear 2 Button, type: string }
+          - { name: gear2_url, label: Gear 2 Link Address, type: string }
+          - { name: gear3_icon, label: Gear 3 Icon, type: string }
+          - { name: gear3_tag, label: Gear 3 Tag, type: string }
+          - { name: gear3_title, label: Gear 3 Title, type: string }
+          - { name: gear3_text, label: Gear 3 Text, type: text }
+          - { name: gear3_rating, label: Gear 3 Rating, type: string }
+          - { name: gear3_rating_text, label: Gear 3 Rating Text, type: text }
+          - { name: gear3_button, label: Gear 3 Button, type: string }
+          - { name: gear3_url, label: Gear 3 Link Address, type: string }
+          - { name: affiliate_text, label: Affiliate Text, type: text }
+          - { name: category1_number, label: Category 1 Number, type: string }
+          - { name: category1_title, label: Category 1 Title, type: string }
+          - { name: category1_text, label: Category 1 Text, type: text }
+          - { name: category1_url, label: Category 1 Link Address, type: string }
+          - { name: category2_number, label: Category 2 Number, type: string }
+          - { name: category2_title, label: Category 2 Title, type: string }
+          - { name: category2_text, label: Category 2 Text, type: text }
+          - { name: category2_url, label: Category 2 Link Address, type: string }
+          - { name: category3_number, label: Category 3 Number, type: string }
+          - { name: category3_title, label: Category 3 Title, type: string }
+          - { name: category3_text, label: Category 3 Text, type: text }
+          - { name: category3_url, label: Category 3 Link Address, type: string }
+          - { name: category4_number, label: Category 4 Number, type: string }
+          - { name: category4_title, label: Category 4 Title, type: string }
+          - { name: category4_text, label: Category 4 Text, type: text }
+          - { name: category4_url, label: Category 4 Link Address, type: string }
+          - { name: latest_eyebrow, label: Latest Small Heading, type: string }
+          - { name: latest1_thumb, label: Latest 1 Thumb, type: string }
+          - { name: latest1_tag, label: Latest 1 Tag, type: string }
+          - { name: latest1_title, label: Latest 1 Title, type: string }
+          - { name: latest1_text, label: Latest 1 Text, type: text }
+          - { name: latest1_link, label: Latest 1 Link, type: string }
+          - { name: latest1_url, label: Latest 1 Link Address, type: string }
+          - { name: latest2_thumb, label: Latest 2 Thumb, type: string }
+          - { name: latest2_tag, label: Latest 2 Tag, type: string }
+          - { name: latest2_title, label: Latest 2 Title, type: string }
+          - { name: latest2_text, label: Latest 2 Text, type: text }
+          - { name: latest2_link, label: Latest 2 Link, type: string }
+          - { name: latest2_url, label: Latest 2 Link Address, type: string }
+          - { name: latest3_thumb, label: Latest 3 Thumb, type: string }
+          - { name: latest3_tag, label: Latest 3 Tag, type: string }
+          - { name: latest3_title, label: Latest 3 Title, type: string }
+          - { name: latest3_text, label: Latest 3 Text, type: text }
+          - { name: latest3_link, label: Latest 3 Link, type: string }
+          - { name: latest3_url, label: Latest 3 Link Address, type: string }
+          - { name: start_eyebrow, label: Start Small Heading, type: string }
+          - { name: start_title, label: Start Title, type: string }
+          - { name: start_link_label, label: Start Link Label, type: string }
+          - { name: start_link_url, label: Start Link Link Address, type: string }
+          - { name: start1_image, label: Start 1 Photo, type: image }
+          - { name: start1_tag, label: Start 1 Tag, type: string }
+          - { name: start1_title, label: Start 1 Title, type: string }
+          - { name: start1_text, label: Start 1 Text, type: text }
+          - { name: start1_link, label: Start 1 Link, type: string }
+          - { name: start1_url, label: Start 1 Link Address, type: string }
+          - { name: start2_image, label: Start 2 Photo, type: image }
+          - { name: start2_tag, label: Start 2 Tag, type: string }
+          - { name: start2_title, label: Start 2 Title, type: string }
+          - { name: start2_text, label: Start 2 Text, type: text }
+          - { name: start2_link, label: Start 2 Link, type: string }
+          - { name: start2_url, label: Start 2 Link Address, type: string }
+          - { name: start3_image, label: Start 3 Photo, type: image }
+          - { name: start3_tag, label: Start 3 Tag, type: string }
+          - { name: start3_title, label: Start 3 Title, type: string }
+          - { name: start3_text, label: Start 3 Text, type: text }
+          - { name: start3_link, label: Start 3 Link, type: string }
+          - { name: start3_url, label: Start 3 Link Address, type: string }
           - { name: family_image, label: Family Section Photo, type: image }
           - { name: family_eyebrow, label: Family Small Heading, type: string }
           - { name: family_title, label: Family Heading, type: string }
@@ -377,6 +465,7 @@ content:
           - { name: idea_text, label: Idea Text, type: text }
           - { name: find_title, label: What You Will Find Heading, type: string }
           - { name: find_text, label: What You Will Find Text, type: text }
+          - { name: principle_label, label: Principle Label, type: string }
           - { name: principle_text, label: Editorial Principle, type: text }
           - { name: family_image, label: Story Photo, type: image }
           - { name: family_eyebrow, label: Story Small Heading, type: string }
@@ -403,10 +492,11 @@ content:
           - { name: hero_eyebrow, label: Hero Small Heading, type: string }
           - { name: hero_title, label: Hero Main Heading, type: string }
           - { name: hero_text, label: Hero Description, type: text }
-          - { name: section_title, label: Contact Heading, type: string }
-          - { name: section_text, label: Contact Text, type: text }
-          - { name: email_label, label: Email Label, type: string }
-          - { name: email, label: Email Address, type: string }
+          - { name: form_intro, label: Form Intro, type: text }
+          - { name: name_placeholder, label: Name Placeholder, type: string }
+          - { name: email_placeholder, label: Email Placeholder, type: string }
+          - { name: message_placeholder, label: Message Placeholder, type: string }
+          - { name: button_label, label: Button Label, type: string }
 
       - name: privacy-content
         label: Privacy Page Content
@@ -415,9 +505,10 @@ content:
         fields:
           - { name: hero_eyebrow, label: Hero Small Heading, type: string }
           - { name: hero_title, label: Hero Main Heading, type: string }
-          - { name: hero_text, label: Hero Description, type: text }
-          - { name: updated_label, label: Updated Date, type: string }
-          - { name: body, label: Privacy Policy, type: rich-text, options: { format: html } }
+          - { name: affiliate_title, label: Affiliate Title, type: string }
+          - { name: affiliate_text, label: Affiliate Text, type: text }
+          - { name: privacy_title, label: Privacy Title, type: string }
+          - { name: privacy_text, label: Privacy Text, type: text }
 
   - name: articles
     label: Articles & Stories

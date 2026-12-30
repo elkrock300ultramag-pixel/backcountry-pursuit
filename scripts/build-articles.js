@@ -56,44 +56,7 @@ function escapeHtml(value = '') {
     .replaceAll("'", '&#039;');
 }
 
-function unquote(value) {
-  const v = value.trim();
-  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-    return v.slice(1, -1).replace(/\\"/g, '"').replace(/\\'/g, "'");
-  }
-  return v;
-}
-
-function parseFrontmatter(text) {
-  const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-  if (!normalized.startsWith('---\n')) throw new Error('Missing YAML frontmatter (file must start with ---)');
-  const end = normalized.indexOf('\n---\n', 4);
-  if (end === -1) throw new Error('Unclosed YAML frontmatter');
-  const yaml = normalized.slice(4, end);
-  const body = normalized.slice(end + 5).trim();
-  const data = {};
-  const lines = yaml.split('\n');
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!match) continue;
-    const [, key, raw] = match;
-    if (raw === '|' || raw === '>') {
-      const chunks = [];
-      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) chunks.push(lines[++i].trim());
-      data[key] = raw === '|' ? chunks.join('\n') : chunks.join(' ');
-    } else if ((raw.startsWith('"') && !raw.endsWith('"')) || (raw.startsWith("'") && !raw.endsWith("'"))) {
-      const quote = raw[0];
-      const chunks = [raw];
-      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) {
-        chunks.push(lines[++i].trim());
-        if (chunks[chunks.length - 1].endsWith(quote)) break;
-      }
-      data[key] = unquote(chunks.join(' '));
-    } else data[key] = unquote(raw);
-  }
-  return { data, body };
-}
+const { readFrontmatter: parseFrontmatter } = require('./read-yaml');
 
 function slugFromFilename(file) { return path.basename(file, path.extname(file)); }
 

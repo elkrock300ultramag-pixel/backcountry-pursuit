@@ -1,37 +1,50 @@
-name: Build CMS articles
-
+name: Build and verify editable website
 on:
   push:
-    branches:
-      - main
+    branches: [main, cms-test]
     paths:
-      - 'content/articles/**'
-      - 'scripts/build-articles.js'
+      - 'content/**'
+      - 'media/**'
+      - 'scripts/**'
+      - '.pages.yml'
       - '.github/workflows/build-articles.yml'
-
+  workflow_dispatch:
 permissions:
   contents: write
-
+concurrency:
+  group: cms-build-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.ref_name == 'main' || github.ref_name == 'cms-test'
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-
-      - name: Build article pages
-        run: node scripts/build-articles.js
-
-      - name: Commit generated article pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install YAML parser
+        run: python3 -m pip install PyYAML==6.0.3
+      - name: Build website
+        run: |
+          node scripts/build-page-content.js
+          node scripts/build-guides.js
+          node scripts/build-articles.js
+          node scripts/build-home-content.js
+          node scripts/verify-site.js
+      - name: Commit verified generated pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles index.html hunting.html fishing.html camping.html survival.html gear.html guides.html
+          git add -A -- '*.html'
           if git diff --cached --quiet; then
-            echo "No generated article changes."
+            echo "No generated page changes."
             exit 0
           fi
-          git commit -m "Build CMS article pages"
+          git commit -m "Build and verify CMS website"
           git push

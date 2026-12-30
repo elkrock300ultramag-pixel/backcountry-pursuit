@@ -1,7 +1,8 @@
 const fs=require('fs');
 const path=require('path');
 const ROOT=path.resolve(__dirname,'..');
-function parseSimpleYaml(file){const out={};for(const line of fs.readFileSync(file,'utf8').split(/\r?\n/)){const m=line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);if(!m)continue;let v=m[2].trim();if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1).replace(/\\"/g,'"');out[m[1]]=v;}return out;}
+const { readYaml } = require('./read-yaml');
+function parseSimpleYaml(file){return readYaml(fs.readFileSync(file,'utf8'));}
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const img=s=>esc((s||'').replace(/^\.\//,'').replace(/^\//,''));
 const bullets=s=>String(s||'').split('|').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
