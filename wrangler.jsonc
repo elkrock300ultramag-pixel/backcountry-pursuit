@@ -2,6 +2,11 @@
   "name": "backcountry-pursuit-git",
   "compatibility_date": "2026-12-30",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/editor/*"
+    ]
+  },
+  "main": "worker/editor-api.mjs"
 }

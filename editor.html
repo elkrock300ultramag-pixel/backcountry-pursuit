@@ -7,14 +7,18 @@
 <link rel="icon" href="/media/backcountry-logo.webp" type="image/webp">
 <link rel="stylesheet" href="/editor.css">
 <script src="/editor.js" defer></script>
+<script src="/editor-v11.js" defer></script>
 </head>
 <body>
 <header class="toolbar">
-  <a class="identity" href="/editor.html"><img src="/media/backcountry-logo.webp" alt="" width="46" height="46"><span><strong>BACKCOUNTRY PURSUIT</strong><small>Visual editor</small></span></a>
+  <a class="identity" href="/editor.html"><img src="/media/backcountry-logo.webp" alt="" width="46" height="46"><span><strong>BACKCOUNTRY PURSUIT</strong><small>Visual editor · Version 11</small></span></a>
   <div class="toolbar-actions">
     <span class="status" id="status" role="status">Draft only</span>
+    <button id="undoDraft" class="outline" title="Undo last change" disabled>↶ Undo</button>
+    <button id="redoDraft" class="outline" title="Redo last change" disabled>↷ Redo</button>
     <button id="saveDraft" class="primary">Save draft</button>
     <button id="exportDraft" class="outline">Export draft</button>
+    <button id="importDraft" class="outline">Import draft</button><input id="importFile" type="file" accept=".json,application/json" hidden>
   </div>
 </header>
 <div class="workspace">
@@ -28,6 +32,7 @@
       </div>
       <div class="viewport-row"><button id="desktopMode" class="active" aria-pressed="true">Desktop</button><button id="mobileMode" aria-pressed="false">Phone</button></div>
       <button id="addStory" class="outline full">+ Add a story</button>
+      <div class="mode-row"><button id="addBlock">+ Add block</button><button id="openLibrary">Photo library</button></div>
     </div>
     <div class="sidebar-scroll">
       <section id="inspector" aria-live="polite">
@@ -36,7 +41,7 @@
         <div id="fields" hidden>
           <div id="textGroup" class="field" hidden><label for="textValue">Text</label><textarea id="textValue" rows="4"></textarea></div>
           <div id="photoGroup" class="field" hidden>
-            <label for="imageValue">Photo</label><img id="imagePreview" class="image-preview" alt="Selected photo">
+            <label for="imageValue">Photo</label><button id="pickImage" class="outline full">Choose from photo library</button><img id="imagePreview" class="image-preview" alt="Selected photo">
             <select id="imageValue"><option value="">Choose an existing photo</option></select>
             <label class="upload-label" for="uploadImage">Choose photo from device</label><input type="file" id="uploadImage" accept="image/jpeg,image/png,image/webp,image/gif">
             <label for="photoPosition">Photo position</label><select id="photoPosition"><option value="center">Center</option><option value="center top">Top</option><option value="center bottom">Bottom</option><option value="left center">Left</option><option value="right center">Right</option></select>
@@ -52,14 +57,15 @@
         <p class="hint">Drag to reorder, or use the arrows.</p>
         <ol id="sectionList" class="section-list"></ol>
       </section>
+      <section id="blockPanel"><h2>Content blocks</h2><p class="hint">Add text, photos, product links or video links to any page.</p><div id="blockList" class="story-list"></div></section>
       <section id="storyPanel"><h2>Draft stories</h2><div id="storyList" class="story-list"></div></section>
-      <div class="draft-notice"><strong>Test editor • local drafts</strong><p>Changes are saved in this browser only. Secure repository saving and live publishing are not connected yet. Export a backup before switching devices.</p></div>
+      <div class="draft-notice"><strong id="onlineHeading">Test editor · local drafts</strong><p id="onlineMessage">Changes stay on this device. Online saving requires a secure account connection.</p><button id="connectOnline" class="outline full">Check online connection</button><div id="onlineActions" hidden><button id="saveOnline" class="primary full">Save online</button><button id="loadOnline" class="outline full">Load online draft</button></div><button id="reviewPublish" class="outline full">Review &amp; publish</button></div>
       <button id="resetDraft" class="text-button full">Reset current page draft</button>
     </div>
   </aside>
   <main class="canvas-shell">
     <div class="canvas-toolbar"><span id="pageLabel">Home</span><a id="viewOriginal" href="/" target="_blank" rel="noopener">View original preview ↗</a></div>
-    <div class="canvas-stage"><iframe title="Actual Backcountry Pursuit page" id="canvas" sandbox="allow-same-origin allow-scripts" src="/index.html"></iframe></div>
+    <div class="canvas-stage"><iframe title="Actual Backcountry Pursuit page" id="canvas" sandbox="allow-same-origin" src="/index.html"></iframe></div>
   </main>
 </div>
 <dialog id="storyDialog">
@@ -68,12 +74,38 @@
   <label for="storyTitle">Title</label><input id="storyTitle" required maxlength="160">
   <label for="storyCategory">Category</label><select id="storyCategory"><option>Hunting</option><option>Fishing</option><option>Camping</option><option>Survival</option><option>Gear</option><option>Family Outdoors</option></select>
   <label for="storyPhoto">Main photo</label><select id="storyPhoto"><option value="">No photo</option></select>
+  <button type="button" id="pickStoryPhoto" class="outline full">Choose from photo library</button>
   <label for="storyUpload" class="upload-label">Choose photo from device</label><input type="file" id="storyUpload" accept="image/jpeg,image/png,image/webp,image/gif">
   <img id="storyImagePreview" class="image-preview" alt="Story cover" hidden>
   <label for="storyDescription">Short description</label><textarea id="storyDescription" required rows="2"></textarea>
   <label for="storyBody">Story</label><textarea id="storyBody" required rows="9" placeholder="Write or paste your story here."></textarea>
+  <div class="story-attachments"><h3>More photos and links in your story</h3><p class="hint">Place each photo or link after a paragraph, or at the end.</p><div id="attachmentList"></div><div class="mode-row"><button type="button" id="addStoryPhoto">+ Add photo</button><button type="button" id="addStoryLink">+ Add link</button></div></div>
   <div class="dialog-actions"><button type="button" id="cancelStory" class="outline">Cancel</button><button type="submit" class="primary">Save story draft</button></div>
 </form>
+</dialog>
+<dialog id="libraryDialog" class="wide-dialog">
+  <div class="dialog-heading"><h2>Photo library</h2><button id="closeLibrary" aria-label="Close">×</button></div>
+  <div class="library-toolbar"><label class="upload-label" for="libraryUpload">Upload photos</label><input id="libraryUpload" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif"><input id="librarySearch" placeholder="Search photos" aria-label="Search photos"></div>
+  <p class="hint">Your existing Backcountry Pursuit photos and your reusable uploads.</p>
+  <div id="libraryGrid" class="library-grid"></div>
+</dialog>
+<dialog id="blockDialog">
+  <form id="blockForm">
+    <div class="dialog-heading"><h2 id="blockHeading">Add content block</h2><button type="button" id="closeBlock" aria-label="Close">×</button></div>
+    <label for="blockType">Block type</label><select id="blockType"><option value="text">Text</option><option value="photo">Photo</option><option value="link">Product or website link</option><option value="video">Video link</option></select>
+    <label for="blockAnchor">Place after</label><select id="blockAnchor"></select>
+    <label for="blockTitle">Heading or label</label><input id="blockTitle" maxlength="160">
+    <div id="blockCopyGroup"><label for="blockCopy">Text or caption</label><textarea id="blockCopy" rows="4"></textarea></div>
+    <div id="blockPhotoGroup" hidden><img id="blockImagePreview" class="image-preview" alt="Block photo" hidden><button type="button" id="pickBlockPhoto" class="outline full">Choose photo</button></div>
+    <div id="blockUrlGroup" hidden><label for="blockUrl">Website address</label><input id="blockUrl" placeholder="https://…"><p class="hint">Video blocks link to a video rather than autoplaying it.</p></div>
+    <div class="dialog-actions"><button type="button" id="cancelBlock" class="outline">Cancel</button><button type="submit" class="primary">Apply block</button></div>
+  </form>
+</dialog>
+<dialog id="reviewDialog">
+  <div class="dialog-heading"><h2>Review changes</h2><button id="closeReview" aria-label="Close">×</button></div>
+  <div id="reviewSummary"></div>
+  <div class="draft-notice"><strong>Publishing is disabled</strong><p>This is still the test editor. Live publishing will only be enabled after secure login, online storage and a verified publishing workflow have been configured.</p></div>
+  <div class="dialog-actions"><button id="reviewExport" class="primary">Export draft for backup</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 </body>
